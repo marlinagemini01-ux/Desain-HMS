@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>M-D06.05 — Mobile Upload Failed Recovery — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface-container-low" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Module Back Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../m-d06-01-review/MD0601Review.html" aria-label="Kembali ke Review Handover" class="w-11 h-11 rounded bg-surface-container-low border border-outline-variant text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Upload Evidence</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Koneksi Terputus Saat Unggah</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-error-container text-on-error-container shrink-0">Gagal</span>
+    </header>
+
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg pb-24">
+
+      <div role="alert" class="p-gutter-md rounded-md bg-error-container text-on-error-container flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-title-lg shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="title-md" class="font-body text-title-md">1 foto gagal diunggah</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Periksa koneksi jaringan gudang, lalu tekan Coba Unggah Ulang.</span>
+        </div>
+      </div>
+
+      <!-- File Status Cards -->
+      <section aria-label="Status Unggah Foto" class="flex flex-col gap-gutter-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJyJ1xz3ocdD4d0IiKFpmuL5dggs3GNGE5B_K0I1REPy8nhUWbRW812N9gF_SHr6RgpNEEye29ElTsHQJ_jmqRfDQN6udPYZwBBNFjhHlNGKioQ42PJvA2CBmvU6aQm3tYTI7okwX0nx7GGP8FdymC5cwaecLdQO-F-cqgWOxW6tCn0GSr-J_9qUdqlF5kWCnQTcmc1HHdouzC6EWjVApkQ-AJXUAf-yFPsDJ-fEd8N43bzQ" alt="POD 1" class="w-12 h-12 rounded object-cover shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">POD_01.jpg</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Terunggah (100%)</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">check_circle</span>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-error rounded-md p-gutter-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzMli5r4edd32x_Vc5LNsMHtgOUDCDOTansXT8sqy-1bAAcR6oeke6ocmS-iA4ElxKLk9YDd3LrrOyx93EVY_VUhetnCfOdjrH4zUjv5y8jGPb2SYjgt0DHDgzKKm_SxUTW2E7Bl5r3J1wQT1KPvsalzKgZdda-_JSS8v_uc_D7_3dSDRE_8qL_nTdT1EnE9LavZsYpSvVw9O2XnHlAZTRxX7PqoCh9txoT__5XvEQC-yBJeo" alt="POD 2" class="w-12 h-12 rounded object-cover shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">POD_02.jpg</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">Gagal (Timeout)</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-[36px] px-3 rounded bg-error-container text-on-error-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Ulangi</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-20 bg-surface-container-lowest border-t border-outline-variant p-gutter-md max-w-md mx-auto">
+      <a href="../m-d06-02-upload-evidence/MD0602UploadEvidence.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] h-12 px-4 rounded bg-primary-container text-on-primary hover:bg-primary flex items-center justify-center gap-2 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Coba Unggah Ulang</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>

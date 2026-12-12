@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D03.04D — Internal Import Result — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- White Collapsible Sidebar -->
+    <aside id="hms-sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <div data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">HMS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tracking-wider">B2B OPERATIONS</div>
+          </div>
+        </div>
+        <nav aria-label="Main Navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="../owner-dashboard/OwnerDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../internal-handover-input/InternalInput.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">handshake</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Handover</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">History</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">policy</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Audit Trail</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant"></div>
+    </aside>
+
+    <!-- Main Workspace Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_open</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-between gap-6 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container transition-colors duration-state-change w-64">
+            <span class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Smart Menu Search...</span>
+            </span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cikupa 1 (CK1)</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Owner · All Divisions</span>
+          </span>
+          <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">BS</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Budi Santoso</span>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-5xl w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create Handover</h1>
+            
+          </div>
+          
+        </div>
+
+        <section aria-label="Jenis dan Metode Handover" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Jenis Handover</span>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-primary-container text-on-primary border border-primary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Internal</span>
+                </button>
+                <a href="../instan-input-default/InstanInputDefault.html" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Instan</span>
+                </a>
+                <a href="../eksternal-method-selection/EksternalMethodSelection.html" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">local_shipping</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Eksternal</span>
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Metode Input Internal</span>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <a href="../internal-input-spk/InternalInputSPK.html" class="flex items-center justify-center gap-2 px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">keyboard</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Input SPK</span>
+                </a>
+                <button type="button" class="flex items-center justify-center gap-2 px-3 py-2 rounded bg-primary-container text-on-primary border border-primary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_view</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload Excel</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav aria-label="Tahapan Handover" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+          <ol class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <li class="flex items-center gap-3 p-2.5 rounded bg-surface-container-low border border-primary-container">
+              <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1</span>
+              </span>
+              <div class="min-w-0">
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Input</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Isi dokumen</div>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+              <span class="w-7 h-7 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+              </span>
+              <div class="min-w-0">
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Review</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Validasi data</div>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+              <span class="w-7 h-7 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3</span>
+              </span>
+              <div class="min-w-0">
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Upload</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bukti handover</div>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+              <span class="w-7 h-7 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4</span>
+              </span>
+              <div class="min-w-0">
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Finish</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Simpan POD</div>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
+        <section aria-label="Detail Handover" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="border-b border-outline-variant pb-gutter-md flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Detail Handover</h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-primary-container mt-0.5">Internal / Upload Excel</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">D03.04D</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-1.5">
+              <label for="tanggal-ho" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tanggal HO <span class="text-error">*</span></label>
+              <input id="tanggal-ho" type="date" value="2026-12-11" required class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md font-body text-on-surface focus:outline-none focus:border-primary-container focus-visible:ring-2 focus-visible:ring-primary-container">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Warehouse</span>
+              <div class="w-full px-3 py-2 rounded bg-surface-variant border border-outline-variant flex items-center justify-between gap-2 text-on-surface select-none">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cikupa 1 (CK1)</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sesuai workspace login.</span>
+            </div>
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <label for="nama-driver" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nama Driver <span class="text-error">*</span></label>
+              <input id="nama-driver" type="text" value="Agus Setiawan" required class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md font-body text-on-surface focus:outline-none focus:border-primary-container focus-visible:ring-2 focus-visible:ring-primary-container">
+            </div>
+          </div>
+
+          <!-- File Excel Import Button + Preliminary Import Result Summary -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">File Excel <span class="text-error">*</span></span>
+              <a href="../internal-upload-excel-modal/InternalUploadExcelModal.html" class="inline-flex items-center gap-2 h-9 px-3.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-primary-container" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Import Excel</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 px-gutter-lg py-gutter-md rounded bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant text-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">handover_internal_ck1_20261211.xlsx</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Diproses sementara</span>
+                    </span>
+                  </div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tabular-nums">42.8 KB · 8 dokumen terbaca · Validasi akhir saat Review</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="../internal-excel-selected/InternalExcelSelected.html" class="inline-flex items-center gap-1.5 h-8 px-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">swap_horiz</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Ganti</span>
+                </a>
+                <a href="../internal-upload-excel/InternalUploadExcel.html" class="inline-flex items-center gap-1 h-8 px-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-error hover:border-error transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Hapus</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto Evidence -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <label for="foto-evidence" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Foto Evidence <span class="text-error">*</span></label>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary-container tabular-nums">3 / 10 foto dipilih (maks. 10 foto)</span>
+            </div>
+            <div class="border-2 border-dashed border-outline-variant rounded-md bg-surface-container-low p-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_photo_alternate</span>
+                </span>
+                <div class="min-w-0">
+                  <div data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Seret dan lepas foto evidence di sini</div>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">JPEG, PNG, WEBP, HEIC, HEIF, GIF · Maks. 10 foto · Foto diunggah setelah Review.</p>
+                </div>
+              </div>
+              <label for="foto-evidence" class="inline-flex items-center gap-2 h-9 px-4 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary-container cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[18px] text-primary-container" aria-hidden="true">photo_library</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pilih Foto</span>
+                <input id="foto-evidence" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.gif" class="sr-only">
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex items-center justify-between gap-2.5 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJyJ1xz3ocdD4d0IiKFpmuL5dggs3GNGE5B_K0I1REPy8nhUWbRW812N9gF_SHr6RgpNEEye29ElTsHQJ_jmqRfDQN6udPYZwBBNFjhHlNGKioQ42PJvA2CBmvU6aQm3tYTI7okwX0nx7GGP8FdymC5cwaecLdQO-F-cqgWOxW6tCn0GSr-J_9qUdqlF5kWCnQTcmc1HHdouzC6EWjVApkQ-AJXUAf-yFPsDJ-fEd8N43bzQ" alt="Preview foto_handover_01.jpg" class="w-12 h-9 object-cover rounded-sm border border-outline-variant shrink-0">
+                  <div class="min-w-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">foto_handover_01.jpg</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Siap direview</div>
+                  </div>
+                </div>
+                <button type="button" aria-label="Hapus foto_handover_01.jpg" class="text-on-surface-variant hover:text-error shrink-0 p-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2.5 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzMli5r4edd32x_Vc5LNsMHtgOUDCDOTansXT8sqy-1bAAcR6oeke6ocmS-iA4ElxKLk9YDd3LrrOyx93EVY_VUhetnCfOdjrH4zUjv5y8jGPb2SYjgt0DHDgzKKm_SxUTW2E7Bl5r3J1wQT1KPvsalzKgZdda-_JSS8v_uc_D7_3dSDRE_8qL_nTdT1EnE9LavZsYpSvVw9O2XnHlAZTRxX7PqoCh9txoT__5XvEQC-yBJeo" alt="Preview foto_handover_02.png" class="w-12 h-9 object-cover rounded-sm border border-outline-variant shrink-0">
+                  <div class="min-w-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">foto_handover_02.png</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Siap direview</div>
+                  </div>
+                </div>
+                <button type="button" aria-label="Hapus foto_handover_02.png" class="text-on-surface-variant hover:text-error shrink-0 p-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2.5 p-2.5 rounded bg-surface-container-lowest border border-outline-variant">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQUSVQS2a77C2wtj_XPlgdL9s7Dm4lJFXSCcziIMw1X1Dg1VdhMropDWkfZ1mYD6Jg3vL_DjQD6yDr2_tlehhR2feVrwbbfjxI9VCNgSjNI3UGwTxBanc5rou5xY0jmnxavnrDjuXdm_AiCeyppm4ui9aDJVDaradG7MTk7Zy6-Moj46utgBljFcBWgsiuQWLFzTSIYczN4nrvsb_Lhjncqng1o5YjX0GkdPi8N57ISkly5A" alt="Preview foto_spk_ttd.webp" class="w-12 h-9 object-cover rounded-sm border border-outline-variant shrink-0">
+                  <div class="min-w-0">
+                    <div data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">foto_spk_ttd.webp</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Siap direview</div>
+                  </div>
+                </div>
+                <button type="button" aria-label="Hapus foto_spk_ttd.webp" class="text-on-surface-variant hover:text-error shrink-0 p-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-lg border-t border-outline-variant flex items-center justify-end gap-3">
+            <a href="../internal-handover-review/InternalReview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded bg-primary-container text-on-primary hover:bg-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Next</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body></html>

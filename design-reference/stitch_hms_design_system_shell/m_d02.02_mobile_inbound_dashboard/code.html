@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>M-D02.02 — Mobile Inbound Dashboard — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface-container-low" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_turned_in</span>
+        </div>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">HMS</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant">V1.1</span>
+        </div>
+      </div>
+
+      <a href="../m-d01-02-mobile-profile-menu/MD0102MobileProfileMenu.html" aria-label="Buka menu profil Inbound" class="min-h-[44px] pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant flex items-center gap-2 active:scale-[0.98] transition-transform duration-state-change">
+        <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">RK</span>
+        </span>
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+      </a>
+    </header>
+
+    <!-- Main Inbound Workspace -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Inbound Greeting Card -->
+      <section aria-label="Greeting" class="relative overflow-hidden bg-primary-container text-on-primary rounded-lg p-gutter-xl flex items-center justify-between gap-3">
+        <div aria-hidden="true" class="absolute -right-8 -top-8 w-32 h-32 rounded-full border border-on-primary/15 bg-primary/40"></div>
+        <div aria-hidden="true" class="absolute right-10 -bottom-10 w-24 h-24 rounded-full border border-on-primary/10 bg-primary/30"></div>
+
+        <div class="relative z-10 flex flex-col gap-1 min-w-0">
+          <span id="dynamic-greeting" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Selamat Sore,</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary leading-tight">Rina Kusuma</h1>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-primary text-on-primary">Divisi Inbound</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-primary/70 text-on-primary-container">Cikupa 1 (CK1)</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-12 h-12 rounded-full bg-primary border border-on-primary/20 text-on-primary flex items-center justify-center shrink-0">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg">RK</span>
+        </div>
+      </section>
+
+      <!-- Smart Menu Search -->
+      <section aria-label="Smart Menu Search" class="flex flex-col gap-2">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="menu-search" type="search" placeholder="Search menu..." class="w-full min-h-[44px] h-11 pl-10 pr-10 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-container focus:ring-0">
+          <button id="clear-search" type="button" aria-label="Hapus pencarian" class="hidden absolute right-1 w-9 h-9 rounded items-center justify-center text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Handover Operations -->
+      <section aria-label="Handover Operations" class="flex flex-col gap-gutter-md" data-menu-section>
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tracking-wider">HANDOVER OPERATIONS</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="../internal-handover-input/InternalInput.html" data-menu-item="internal handover" class="min-h-[116px] h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center gap-2.5 text-center active:scale-[0.98] transition-transform duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swap_horiz</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Internal Handover</span>
+          </a>
+
+          <a href="../instan-input-default/InstanInputDefault.html" data-menu-item="instan handover" class="min-h-[116px] h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center gap-2.5 text-center active:scale-[0.98] transition-transform duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Instan Handover</span>
+          </a>
+
+          <a href="../eksternal-input-spk/EksternalInputSPK.html" data-menu-item="reguler spk" class="min-h-[116px] h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center gap-2.5 text-center active:scale-[0.98] transition-transform duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Reguler SPK</span>
+          </a>
+
+          <a href="../eksternal-upload-manifest/EksternalUploadManifest.html" data-menu-item="reguler manifest" class="min-h-[116px] h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center justify-center gap-2.5 text-center active:scale-[0.98] transition-transform duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Reguler Manifest</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Monitoring -->
+      <section aria-label="Monitoring" class="flex flex-col gap-gutter-md" data-menu-section>
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tracking-wider">MONITORING</h2>
+
+        <a href="../d07-17-mobile-responsive-layout/D07MobileResponsiveLayout.html" data-menu-item="pod history monitoring" class="min-h-[68px] bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-3 active:scale-[0.99] transition-transform duration-state-change">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-full bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">POD History</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Riwayat &amp; detail serah terima B2B</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="empty-search" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex-col items-center justify-center text-center gap-2">
+        <span class="w-11 h-11 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Menu tidak ditemukan</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Coba kata kunci lain sesuai hak akses Anda.</span>
+      </div>
+
+      <!-- Handover Summary -->
+      <section aria-label="Handover Summary" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tracking-wider">RINGKASAN HANDOVER</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Cikupa 1 (CK1)</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Handover</span>
+            <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface tabular-nums">642</p>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Valid</span>
+            <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-success tabular-nums">598</p>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status lainnya</span>
+            <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface tabular-nums">44</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var greetingEl = document.getElementById('dynamic-greeting');
+      if (greetingEl) {
+        var hour = new Date().getHours();
+        if (hour < 11) greetingEl.textContent = 'Selamat Pagi,';
+        else if (hour < 15) greetingEl.textContent = 'Selamat Siang,';
+        else if (hour < 19) greetingEl.textContent = 'Selamat Sore,';
+        else greetingEl.textContent = 'Selamat Malam,';
+      }
+
+      var input = document.getElementById('menu-search');
+      var clearBtn = document.getElementById('clear-search');
+      var items = document.querySelectorAll('[data-menu-item]');
+      var sections = document.querySelectorAll('[data-menu-section]');
+      var empty = document.getElementById('empty-search');
+      if (!input) return;
+
+      function filter() {
+        var q = input.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', !q);
+        clearBtn.classList.toggle('flex', Boolean(q));
+        var anyVisible = false;
+        items.forEach(function (el) {
+          var match = !q || el.getAttribute('data-menu-item').indexOf(q) !== -1;
+          el.classList.toggle('hidden', !match);
+          if (match) anyVisible = true;
+        });
+        sections.forEach(function (sec) {
+          var visibleInSec = sec.querySelectorAll('[data-menu-item]:not(.hidden)').length > 0;
+          sec.classList.toggle('hidden', !visibleInSec);
+        });
+        if (empty) {
+          empty.classList.toggle('hidden', anyVisible);
+          empty.classList.toggle('flex', !anyVisible);
+        }
+      }
+
+      input.addEventListener('input', filter);
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          filter();
+          input.focus();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

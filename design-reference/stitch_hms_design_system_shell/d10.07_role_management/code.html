@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D10.07 — Role Management — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment_turned_in</span></div>
+          <div class="min-w-0">
+            <div data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">HMS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tracking-wider">B2B OPERATIONS</div>
+          </div>
+        </div>
+        <nav aria-label="Main Navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="../owner-dashboard/OwnerDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span></a>
+          <a href="../internal-handover-input/InternalInput.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">handshake</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Handover</span></a>
+          <a href="../d07-01-pod-history-default/D07PodHistoryDefault.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">history</span><span data-design-text-token="label-lg" class="font-label text-label-lg">History</span></a>
+          <a href="../d08-01-central-configuration-overview/D08CentralConfigurationOverview.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary"><span class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span></a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">policy</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Trail</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant"></div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_open</span></button>
+          <button type="button" class="inline-flex items-center justify-between gap-6 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant w-64"><span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span><span data-design-text-token="body-md" class="font-body text-body-md">Smart Menu Search...</span></span></button>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface"><span class="material-symbols-outlined text-title-md text-primary-container" aria-hidden="true">domain</span><span data-design-text-token="label-md" class="font-label text-label-md">Cikupa 1 (CK1)</span><span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span></button>
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Owner · All Divisions</span></span>
+          <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center"><span data-design-text-token="label-sm" class="font-label text-label-sm">BS</span></span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Budi Santoso</span></div>
+          <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant"><span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">logout</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span></button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-md max-w-7xl w-full mx-auto">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Settings</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pusat konfigurasi operasional HMS B2B Operations · Akses khusus Owner.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-outline-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span><span data-design-text-token="label-sm" class="font-label text-label-sm">STAGING ENVIRONMENT</span></span>
+        </div>
+
+        <nav aria-label="Settings Sections" class="flex items-center gap-2 border-b border-outline-variant">
+          <a href="../d08-01-central-configuration-overview/D08CentralConfigurationOverview.html" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-transparent text-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Konfigurasi</span></a>
+          <a href="../d09-01-smart-template-editor-overview/D09SmartTemplateEditorOverview.html" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-transparent text-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Template WA &amp; Email</span></a>
+          <a href="../d10-01-master-team-default/D10MasterTeamDefault.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2.5 border-b-2 border-primary-container text-primary-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Master Team &amp; Role</span></a>
+        </nav>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-lowest border border-outline-variant">
+            <a href="../d10-01-master-team-default/D10MasterTeamDefault.html" class="px-3.5 py-1.5 rounded text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Master Team</span></a>
+            <a href="../d10-07-role-management/D10RoleManagement.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-primary-container text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Role &amp; Permission</span></a>
+          </div>
+          <a href="../d10-08-tambah-role/D10TambahRole.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-primary-container text-on-primary hover:bg-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Role</span>
+          </a>
+        </div>
+
+        <section aria-label="Daftar Role" class="bg-surface-container-lowest border border-outline-variant rounded flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Role Terdaftar</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 / 30 role</span>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <div class="px-gutter-lg py-3 flex items-center justify-between gap-4">
+              <div>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface inline-flex items-center gap-1.5">Owner <span class="material-symbols-outlined text-title-md text-primary-container" aria-hidden="true">lock</span></div>
+                <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Akses penuh seluruh modul &amp; konfigurasi (terkunci).</div>
+              </div>
+              <a href="../d10-09-permission-matrix/D10PermissionMatrix.html" class="px-3 py-1.5 rounded border border-outline-variant font-label text-label-sm text-on-surface">Lihat Matrix</a>
+            </div>
+            <div class="px-gutter-lg py-3 flex items-center justify-between gap-4">
+              <div>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Admin</div>
+                <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pengelolaan operasional harian, import, export, dan retry WhatsApp.</div>
+              </div>
+              <a href="../d10-09-permission-matrix/D10PermissionMatrix.html" class="px-3 py-1.5 rounded bg-primary-container text-on-primary font-label text-label-sm">Atur Permission Matrix</a>
+            </div>
+            <div class="px-gutter-lg py-3 flex items-center justify-between gap-4">
+              <div>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Operator</div>
+                <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Input handover, preview foto, dan pencarian POD sesuai warehouse.</div>
+              </div>
+              <a href="../d10-09-permission-matrix/D10PermissionMatrix.html" class="px-3 py-1.5 rounded border border-outline-variant font-label text-label-sm text-primary-container">Atur Permission Matrix</a>
+            </div>
+            <div class="px-gutter-lg py-3 flex items-center justify-between gap-4">
+              <div>
+                <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Viewer</div>
+                <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Hanya-baca riwayat POD dan preview dokumen tanpa mutasi.</div>
+              </div>
+              <a href="../d10-09-permission-matrix/D10PermissionMatrix.html" class="px-3 py-1.5 rounded border border-outline-variant font-label text-label-sm text-primary-container">Atur Permission Matrix</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

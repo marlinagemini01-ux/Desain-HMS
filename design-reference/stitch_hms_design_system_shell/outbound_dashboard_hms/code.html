@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outbound Dashboard — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- White Collapsible Sidebar (Outbound: 3 permitted menus) -->
+    <aside id="hms-sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- HMS Branding -->
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+          </div>
+          <div class="sidebar-label min-w-0">
+            <div data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">HMS</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5 tracking-wider">B2B OPERATIONS</div>
+          </div>
+        </div>
+
+        <!-- Strict Navigation Lock: Outbound -->
+        <nav aria-label="Main Navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">handshake</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Handover</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">History</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label px-2 py-1.5 rounded bg-surface-container-low flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">outbox</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Division: Outbound</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <!-- Collapsible Sidebar Toggle -->
+          <button id="sidebar-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_open</span>
+          </button>
+
+          <!-- Smart Menu Search — Ctrl + K -->
+          <button type="button" class="inline-flex items-center justify-between gap-6 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container transition-colors duration-state-change w-64">
+            <span class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Smart Menu Search...</span>
+            </span>
+            
+          </button>
+        </div>
+
+        <!-- Warehouse, Division, PIC & Logout -->
+        <div class="flex items-center gap-2.5">
+          <!-- Active Warehouse (Cikupa 1 (CK1) / Annex) -->
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-primary-container" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Annex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Division Context -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Outbound</span>
+          </span>
+
+          <!-- PIC Name -->
+          <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">DP</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dimas Pratama</span>
+          </div>
+
+          <!-- Logout -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-section max-w-6xl w-full mx-auto">
+
+        <!-- Section 01 — Greeting (Navy Blue Banner) -->
+        <section aria-label="Greeting" class="bg-primary-container text-on-primary rounded-lg p-gutter-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-on-primary-container mb-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Jumat, 11 Desember 2026</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">Selamat Pagi, Dimas Pratama</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container mt-1">PIC Outbound · Warehouse Annex</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-primary text-on-primary self-start sm:self-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">outbox</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Divisi Outbound</span>
+          </div>
+        </section>
+
+        <!-- Section 02 — Akses Cepat (Outbound: 5 permitted cards) -->
+        <section aria-label="Akses Cepat" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Akses Cepat</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-lg">
+            <!-- Internal -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Internal</span>
+            </a>
+
+            <!-- Instan -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Instan</span>
+            </a>
+
+            <!-- Reguler SPK -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Reguler SPK</span>
+            </a>
+
+            <!-- Reguler Manifest -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Reguler Manifest</span>
+            </a>
+
+            <!-- POD History -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg hover:border-primary-container hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">POD History</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 03 — Ringkasan Handover (Exactly 3 metrics) -->
+        <section aria-label="Ringkasan Handover" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ringkasan Handover</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Seluruh periode · sesuai hak akses</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Total Handover -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between">
+              <header class="flex items-center justify-between gap-2 mb-3">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Handover</h3>
+                <span class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                </span>
+              </header>
+              <div>
+                <p data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">786</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-1">Seluruh periode · sesuai hak akses</p>
+              </div>
+            </article>
+
+            <!-- Valid -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between">
+              <header class="flex items-center justify-between gap-2 mb-3">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Valid</h3>
+                <span class="w-8 h-8 rounded bg-success-container flex items-center justify-center text-on-success-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                </span>
+              </header>
+              <div>
+                <p data-design-text-token="display-lg" class="font-headline text-display-lg text-success tabular-nums">712</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-1">Seluruh periode · sesuai hak akses</p>
+              </div>
+            </article>
+
+            <!-- Status lainnya -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between">
+              <header class="flex items-center justify-between gap-2 mb-3">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Status lainnya</h3>
+                <span class="w-8 h-8 rounded bg-warning-container flex items-center justify-center text-on-warning-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending_actions</span>
+                </span>
+              </header>
+              <div>
+                <p data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">74</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-1">Seluruh periode · sesuai hak akses</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('sidebar-toggle');
+      var sidebar = document.getElementById('hms-sidebar');
+      if (!toggle || !sidebar) return;
+      toggle.addEventListener('click', function () {
+        var collapsed = sidebar.classList.toggle('w-16');
+        sidebar.classList.toggle('w-60', !collapsed);
+        var labels = sidebar.querySelectorAll('.sidebar-label');
+        labels.forEach(function (el) {
+          el.classList.toggle('hidden', collapsed);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

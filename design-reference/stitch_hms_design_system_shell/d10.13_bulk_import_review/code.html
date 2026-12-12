@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D10.13 — Bulk Import Review — HMS B2B Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00163C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2B5B',
+        'on-primary-container': '#D9E2FF',
+        'secondary': '#3755C3',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#001453',
+        'tertiary': '#001C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00332E',
+        'on-tertiary-container': '#89F5E7',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E1E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#AFC6FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#7FFC97',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen"></aside>
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-page-margin flex items-center">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">HMS</span>
+      </header>
+      <main class="flex-1 p-page-margin">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Master Team</h1>
+      </main>
+    </div>
+  </div>
+
+  <!-- Centered Bulk Import Review Modal -->
+  <div class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="import-review-title" class="bg-surface-container-lowest rounded shadow-xl border border-outline-variant max-w-3xl w-full flex flex-col">
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between gap-3">
+        <div>
+          <h2 id="import-review-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Review Import Master Team</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">File: master_team_ck1_batch.xlsx · User tidak dibuat otomatis sebelum konfirmasi eksplisit.</p>
+        </div>
+        <a href="../d10-01-master-team-default/D10MasterTeamDefault.html" aria-label="Tutup modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span></a>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded bg-surface-container-low border border-outline-variant"><div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Rows</div><div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">5</div></div>
+          <div class="p-3 rounded bg-success-container/40 border border-outline-variant"><div data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Valid</div><div data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">3</div></div>
+          <div class="p-3 rounded bg-warning-container/60 border border-outline-variant"><div data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Duplicate Email</div><div data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">1</div></div>
+          <div class="p-3 rounded bg-error-container/50 border border-outline-variant"><div data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container">Invalid</div><div data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">1</div></div>
+        </div>
+
+        <div class="border border-outline-variant rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Nama</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Email</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Role</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Status</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Validation Reason</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr><td class="px-3 py-2 font-body text-body-md">Fajar Nugroho</td><td class="px-3 py-2 font-mono text-mono-md">fajar.nugroho@hms-b2b.internal</td><td class="px-3 py-2 font-label text-label-sm">Operator</td><td class="px-3 py-2 font-label text-label-sm text-success">Valid</td><td class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Siap diimpor (default nonaktif)</td></tr>
+              <tr><td class="px-3 py-2 font-body text-body-md">Siti Rahma</td><td class="px-3 py-2 font-mono text-mono-md">siti.rahma@hms-b2b.internal</td><td class="px-3 py-2 font-label text-label-sm">Admin</td><td class="px-3 py-2 font-label text-label-sm text-warning">Duplicate</td><td class="px-3 py-2 font-label text-label-sm text-warning">Email sudah terdaftar (tidak ditimpa)</td></tr>
+              <tr><td class="px-3 py-2 font-body text-body-md">Bagas Putra</td><td class="px-3 py-2 font-mono text-mono-md">bagas.putra@hms-b2b.internal</td><td class="px-3 py-2 font-label text-label-sm">Owner</td><td class="px-3 py-2 font-label text-label-sm text-error">Invalid</td><td class="px-3 py-2 font-label text-label-sm text-error">Role Owner tidak diizinkan via import</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-gutter-xl py-gutter-lg border-t border-outline-variant flex items-center justify-between gap-2">
+        <a href="../d10-12-bulk-import-modal/D10BulkImportModal.html" class="inline-flex items-center justify-center h-9 px-4 rounded bg-surface-container-lowest text-on-surface border border-outline-variant"><span data-design-text-token="label-lg" class="font-label text-label-lg">Kembali</span></a>
+        <a href="../d10-16-save-confirmation/D10SaveConfirmation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-9 px-5 rounded bg-primary-container text-on-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Konfirmasi Import (3 User Valid)</span></a>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>
